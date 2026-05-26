@@ -8,8 +8,8 @@ function usage() {
     console.log('Usage Examples:');
     console.log('');
     console.log('  - env-vault --create-key');
-    console.log('  - cat credential.txt | env-vault --encrypt --key <keyfile> [--prefix "SECRET;"]');
-    console.log('  - echo "SECRET;...." | env-vault --decrypt --key <keyfile> [--prefix "SECRET;"]');
+    console.log('  - cat credential.txt | env-vault --encrypt [--key <keyfile> | --key-env <keyname>] [--prefix "SECRET;"]');
+    console.log('  - echo "SECRET;...." | env-vault --decrypt [--key <keyfile> | --key-env <keyname>] [--prefix "SECRET;"]');
     process.exit(127);
 }
 function getArg(argName, argv, defaultValue) {
@@ -36,6 +36,16 @@ function slurp(fd) {
     const raw = readFileSync(desc, { encoding: 'utf8' });
     return Buffer.from(raw.trimEnd());
 }
+function resolveKey(fileName, envKey) {
+    let key;
+    if (fileName) {
+        key = slurp(fileName);
+    }
+    else if (envKey && process.env[envKey] !== undefined) {
+        key = Buffer.from(process.env[envKey], 'base64url');
+    }
+    return key;
+}
 ;
 if (process.stdin.isTTY) {
     doBin({ argv: process.argv.slice(2) });
@@ -57,10 +67,11 @@ function doBin(binOpts) {
             if (!binOpts.piped)
                 return usage();
             const keyExp = getArg('key', binOpts.argv);
+            const envKeyExp = getArg('key-env', binOpts.argv);
             const prefix = getArg('prefix', binOpts.argv, DEFAULT_SECRET_PREFIX);
-            if (keyExp == undefined)
+            const key = resolveKey(keyExp, envKeyExp);
+            if (!key)
                 return usage();
-            const key = Buffer.from(slurp(keyExp).toString('utf8'), 'base64url');
             const vaultv = cipherValue(key, binOpts.piped.toString('utf8'));
             console.log(`${prefix ?? ''}${vaultv}`);
             break;
@@ -69,10 +80,11 @@ function doBin(binOpts) {
             if (!binOpts.piped)
                 return usage();
             const keyExp = getArg('key', binOpts.argv);
-            if (keyExp == undefined)
+            const envKeyExp = getArg('key-env', binOpts.argv);
+            const key = resolveKey(keyExp, envKeyExp);
+            if (!key)
                 return usage();
             const prefix = getArg('prefix', binOpts.argv, DEFAULT_SECRET_PREFIX);
-            const key = Buffer.from(slurp(keyExp).toString('utf8'), 'base64url');
             let encv = binOpts.piped.toString('utf8');
             if (encv.startsWith(prefix)) {
                 encv = encv.substring(prefix.length);

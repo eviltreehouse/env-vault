@@ -13,4 +13,11 @@ describe('crypto', () => {
             expect(ciphValue).toMatch(/^[A-Za-z0-9-_]+$/);
         })
     });
+
+    describe('decipherValue', () => {
+        it('works', () => {
+            const deciphValue = decipherValue(testKey, cipherValue(testKey, 'hello'));
+            expect(deciphValue).toBe('hello');
+        })
+    })
 });
