@@ -12,7 +12,7 @@
     "build:all": "npm run build && npm run build:cli",
     "build:cli": "tsc --outDir dist --rewriteRelativeImportExtensions true --removeComments true -m es2020 --types 'node' src/env-vault-bin.ts  && tsc-alias -p support/tsc-alias.tsconfig.json -f --outDir dist",
     "test:bench": "(env $(cat ./support/bench-env.txt | xargs) node ./support/bench.js)",
-    "test": "jest"
+    "test": "jest --verbose"
   },
   "keywords": [],
   "author": "Corey Sharrah <corey@eviltreehouse.com>",

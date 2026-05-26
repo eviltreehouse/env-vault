@@ -1,15 +1,10 @@
-import { createDefaultPreset } from "ts-jest";
+import { createDefaultEsmPreset } from "ts-jest";
 
-const tsJestTransformCfg = createDefaultPreset();
+const esmPreset = createDefaultEsmPreset();
+esmPreset.transform['^.+\\.m?tsx?$'][1].tsconfig = 'support/jest.tsconfig.json';
 
-// apply custom tsconfig
-tsJestTransformCfg["^.+\\.tsx?$"][1].tsconfig = 'support/jest.tsconfig.json';
+console.log(esmPreset);
 
-/** @type {import("jest").Config} **/
 export default {
-  preset: "ts-jest",
-  testEnvironment: "node",
-  transform: {
-    ...tsJestTransformCfg,
-  },
+  ...esmPreset
 };

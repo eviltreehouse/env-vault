@@ -1,9 +1,16 @@
-import { describe, expect, test, it } from '@jest/globals';
-import * as crypto from './crypto';
+import { randomBytes } from 'node:crypto';
+import { cipherValue, decipherValue, KEY_LENGTH } from './crypto';
 
-describe('crypto TODO', () => {
-    it('resolves', () => {
-        expect(crypto.cipherValue).toBeTruthy();
-        expect(crypto.decipherValue).toBeTruthy();
+describe('crypto', () => {
+    let testKey: Buffer;
+    beforeAll(() => {
+        testKey = randomBytes(KEY_LENGTH);
+    });
+
+    describe('cipherValue', () => {
+        it('works', () => {
+            const ciphValue = cipherValue(testKey, 'hello');
+            expect(ciphValue).toMatch(/^[A-Za-z0-9-_]+$/);
+        })
     });
 });
