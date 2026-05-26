@@ -28,7 +28,7 @@ export function cipherValue(key: Buffer, value: string): string {
 
 export function decipherValue(key: Buffer, encryptedValueBase64UrlSafe: string): string {
     if (key.length !== KEY_LENGTH) {
-        throw new Error(`Provided key length is not ${KEY_LENGTH}`);
+        throw new Error(`Provided key length is not ${KEY_LENGTH} (${key.length})`);
     }
 
     let src: Buffer;
@@ -49,10 +49,10 @@ export function decipherValue(key: Buffer, encryptedValueBase64UrlSafe: string):
     try {
         const deciph = createDecipheriv(ALG, key, iv);
         deciph.setAuthTag(gcmTag);
-    
+
         let raw = deciph.update(data.toString('hex'), 'hex', 'utf8');
         raw += deciph.final('utf8');
-    
+
         return raw;
     } catch (err: unknown) {
         throw new Error('Failed to decrypt value');

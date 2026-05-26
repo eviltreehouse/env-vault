@@ -1,0 +1,4 @@
+PLAINTEXT_VALUE="thisshouldbe+bench@leftalone.com"
+CRED1="SECRET;eWXNEZjRKZcgxPU6mQlP1joZcbVO0-L2cR_PRFtw6CvA_WtQKm70D1JE"
+CRED2="SECRET;FnHIfVQ34eHJh3KJsV7zxxl16ojKZVvuP3e3u0S9Sejr_1gvaAlFWdiszf2abKY"
+BADCRED="SECRET;thiswontdecrypt"

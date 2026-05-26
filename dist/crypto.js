@@ -21,7 +21,7 @@ export function cipherValue(key, value) {
 }
 export function decipherValue(key, encryptedValueBase64UrlSafe) {
     if (key.length !== KEY_LENGTH) {
-        throw new Error(`Provided key length is not ${KEY_LENGTH}`);
+        throw new Error(`Provided key length is not ${KEY_LENGTH} (${key.length})`);
     }
     let src;
     try {

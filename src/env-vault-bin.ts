@@ -1,8 +1,9 @@
+#!/usr/bin/env node
 import { readFileSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { KEY_LENGTH } from './crypto';
 import path from 'node:path';
 
+import { KEY_LENGTH } from './crypto.js';
 import { cipherValue, decipherValue } from './crypto.js';
 
 function usage(): void {
@@ -51,7 +52,7 @@ if (process.stdin.isTTY) {
     doBin({ argv: process.argv.slice(2) });
 } else {
     doBin({ piped: slurp(process.stdin.fd),
-            argv: process.argv.slice(2) 
+            argv: process.argv.slice(2)
         });
 }
 
@@ -74,7 +75,7 @@ function doBin(binOpts: BinOpts): void {
             const prefix = getArg('prefix', binOpts.argv, DEFAULT_SECRET_PREFIX);
             if (keyExp == undefined) return usage();
             const key = Buffer.from(
-                slurp(keyExp).toString('utf8'), 
+                slurp(keyExp).toString('utf8'),
                 'base64url'
             );
 
@@ -90,7 +91,7 @@ function doBin(binOpts: BinOpts): void {
             if (keyExp == undefined) return usage();
             const prefix = getArg('prefix', binOpts.argv, DEFAULT_SECRET_PREFIX) as string;
             const key = Buffer.from(
-                slurp(keyExp).toString('utf8'), 
+                slurp(keyExp).toString('utf8'),
                 'base64url'
             );
 

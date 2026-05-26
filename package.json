@@ -8,8 +8,10 @@
   },
   "type": "module",
   "scripts": {
-    "build": "tsc --outDir dist --removeComments true -m es2020 --types 'node' -d src/main.ts",
-    "build:cli": "tsc --outDir dist --removeComments true -m es2020 --types 'node' src/env-vault-bin.ts",
+    "build": "tsc --outDir dist --rewriteRelativeImportExtensions true --removeComments true -m es2020 --types 'node' -d src/main.ts && tsc-alias -p support/tsc-alias.tsconfig.json -f --outDir dist",
+    "build:all": "npm run build && npm run build:cli",
+    "build:cli": "tsc --outDir dist --rewriteRelativeImportExtensions true --removeComments true -m es2020 --types 'node' src/env-vault-bin.ts  && tsc-alias -p support/tsc-alias.tsconfig.json -f --outDir dist",
+    "test:bench": "(env $(cat ./support/bench-env.txt | xargs) node ./support/bench.js)",
     "test": "jest"
   },
   "keywords": [],
@@ -23,6 +25,7 @@
     "@types/node": "^25.9.1",
     "jest": "^30.4.2",
     "ts-jest": "^29.4.11",
+    "tsc-alias": "^1.8.17",
     "typescript": "^6.0.3"
   }
 }

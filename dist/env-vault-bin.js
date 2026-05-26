@@ -1,7 +1,8 @@
+#!/usr/bin/env node
 import { readFileSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { KEY_LENGTH } from './crypto';
 import path from 'node:path';
+import { KEY_LENGTH } from './crypto.js';
 import { cipherValue, decipherValue } from './crypto.js';
 function usage() {
     console.log('Usage Examples:');
