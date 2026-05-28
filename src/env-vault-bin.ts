@@ -6,7 +6,11 @@ import path from 'node:path';
 import { KEY_LENGTH } from './crypto.js';
 import { cipherValue, decipherValue } from './crypto.js';
 
+// should match package.json
+const PKG_VERSION = '0.1.1';
+
 function usage(): void {
+    console.log(`env-vault v${PKG_VERSION}`);
     console.log('Usage Examples:');
     console.log('');
     console.log('  - env-vault --create-key');
@@ -59,14 +63,6 @@ interface BinOpts {
     argv: string[]
 };
 
-if (process.stdin.isTTY) {
-    doBin({ argv: process.argv.slice(2) });
-} else {
-    doBin({ piped: slurp(process.stdin.fd),
-            argv: process.argv.slice(2)
-        });
-}
-
 function doBin(binOpts: BinOpts): void {
     // @todo make custom
     const DEFAULT_SECRET_PREFIX = 'SECRET;'
@@ -117,4 +113,15 @@ function doBin(binOpts: BinOpts): void {
         default:
             usage();
     }
+}
+
+//
+// main()
+//
+if (process.stdin.isTTY) {
+    doBin({ argv: process.argv.slice(2) });
+} else {
+    doBin({ piped: slurp(process.stdin.fd),
+            argv: process.argv.slice(2)
+        });
 }

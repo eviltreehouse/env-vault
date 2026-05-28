@@ -4,7 +4,9 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { KEY_LENGTH } from './crypto.js';
 import { cipherValue, decipherValue } from './crypto.js';
+const PKG_VERSION = '0.1.1';
 function usage() {
+    console.log(`env-vault v${PKG_VERSION}`);
     console.log('Usage Examples:');
     console.log('');
     console.log('  - env-vault --create-key');
@@ -47,14 +49,6 @@ function resolveKey(fileName, envKey) {
     return key;
 }
 ;
-if (process.stdin.isTTY) {
-    doBin({ argv: process.argv.slice(2) });
-}
-else {
-    doBin({ piped: slurp(process.stdin.fd),
-        argv: process.argv.slice(2)
-    });
-}
 function doBin(binOpts) {
     const DEFAULT_SECRET_PREFIX = 'SECRET;';
     switch (binOpts.argv[0]) {
@@ -96,4 +90,12 @@ function doBin(binOpts) {
         default:
             usage();
     }
+}
+if (process.stdin.isTTY) {
+    doBin({ argv: process.argv.slice(2) });
+}
+else {
+    doBin({ piped: slurp(process.stdin.fd),
+        argv: process.argv.slice(2)
+    });
 }
