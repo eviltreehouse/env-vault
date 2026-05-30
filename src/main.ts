@@ -22,6 +22,8 @@ export function loadKeyFromEnv(value: string): Buffer {
 
 type VaultEnvManifest = Record<string, string | undefined>;
 
+export function decryptEnv(options: Partial<EnvVaultOptions>): VaultEnvManifest;
+export function decryptEnv(key: Buffer): VaultEnvManifest;
 export function decryptEnv(options: Partial<EnvVaultOptions> | Buffer): VaultEnvManifest {
     let finalOptions: EnvVaultOptions = {
         inject: false,
@@ -78,7 +80,9 @@ export function decryptEnv(options: Partial<EnvVaultOptions> | Buffer): VaultEnv
     return unlocked;
 }
 
-export function injectEnv(options: EnvVaultOptions | Buffer): VaultEnvManifest {
+export function injectEnv(options: Partial<Omit<EnvVaultOptions, 'inject'>>): VaultEnvManifest;
+export function injectEnv(key: Buffer): VaultEnvManifest;
+export function injectEnv(options: Partial<Omit<EnvVaultOptions, 'inject'>> | Buffer): VaultEnvManifest {
     let finalOptions: EnvVaultOptions = {
         key: Buffer.from([]),
         inject: true,

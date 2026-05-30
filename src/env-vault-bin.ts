@@ -7,7 +7,7 @@ import { KEY_LENGTH } from './crypto.js';
 import { cipherValue, decipherValue } from './crypto.js';
 
 // should match package.json
-const PKG_VERSION = '0.1.1';
+const PKG_VERSION = '0.1.2';
 
 function usage(): void {
     console.log(`env-vault v${PKG_VERSION}`);
